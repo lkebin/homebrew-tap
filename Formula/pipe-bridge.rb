@@ -1,26 +1,26 @@
 class PipeBridge < Formula
   desc "Bridge between pi extension and the Pipe iOS app"
   homepage "https://github.com/lkebin/pipe"
-  version "0.1.2"
+  version "0.1.3"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/lkebin/pipe/releases/download/v0.1.2/pipe-bridge_0.1.2_darwin_arm64.tar.gz"
-      sha256 "1578be219ccbcfdc63076fed67ec3fadfd9cd30c7cbff7e667efce3eb829c59f"
+      url "https://github.com/lkebin/pipe/releases/download/v0.1.3/pipe-bridge_0.1.3_darwin_arm64.tar.gz"
+      sha256 "69a323bb02347cec71953963381ff2a90e6fe7e2202adb02801c7f00cb806a36"
     else
-      url "https://github.com/lkebin/pipe/releases/download/v0.1.2/pipe-bridge_0.1.2_darwin_amd64.tar.gz"
-      sha256 "b101094a650eed419fafb619508c4d0983ca17aa699d825644946505596e4f3e"
+      url "https://github.com/lkebin/pipe/releases/download/v0.1.3/pipe-bridge_0.1.3_darwin_amd64.tar.gz"
+      sha256 "de153e11061a88de35d2f46a9b26fee17b30e0f6853ccdfc1bd68f60d0e1575d"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/lkebin/pipe/releases/download/v0.1.2/pipe-bridge_0.1.2_linux_arm64.tar.gz"
-      sha256 "c2b1216aea920b59f860ef99b0a3db6007e923cd7738d9cd5bd93187f4684012"
+      url "https://github.com/lkebin/pipe/releases/download/v0.1.3/pipe-bridge_0.1.3_linux_arm64.tar.gz"
+      sha256 "c0ad753501c9ba6be67d3bab056c289bfd84662b4742afb8d21b7c23ae250e65"
     else
-      url "https://github.com/lkebin/pipe/releases/download/v0.1.2/pipe-bridge_0.1.2_linux_amd64.tar.gz"
-      sha256 "1700ae61a77f7b8cf6dd341a54feb1f762b7a5a1793ea0c3ba844d5c0c54893b"
+      url "https://github.com/lkebin/pipe/releases/download/v0.1.3/pipe-bridge_0.1.3_linux_amd64.tar.gz"
+      sha256 "a270f1dce9a1f4ca713f7256309812c24e9df342f06867c27491cc74acdda434"
     end
   end
 
