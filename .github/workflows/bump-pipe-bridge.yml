@@ -1,0 +1,56 @@
+name: bump pipe-bridge
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # daily, 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check latest lkebin/pipe release
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="$(gh release view --repo lkebin/pipe --json tagName --jq .tagName)"
+          version="${tag#v}"
+          current="$(sed -nE 's/^  version "([^"]+)".*/\1/p' Formula/pipe-bridge.rb | head -1)"
+          echo "latest=$version current=$current"
+          if [ -z "$version" ] || [ "$version" = "$current" ]; then
+            echo "update=false" >> "$GITHUB_OUTPUT"
+          elif [ "$(printf '%s\n%s\n' "$current" "$version" | sort -V | tail -1)" != "$version" ]; then
+            echo "update=false" >> "$GITHUB_OUTPUT"
+            echo "latest release $version is older than formula $current; skipping"
+          else
+            echo "update=true" >> "$GITHUB_OUTPUT"
+            echo "version=$version" >> "$GITHUB_OUTPUT"
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Update formula
+        if: steps.check.outputs.update == 'true'
+        run: python3 scripts/bump_pipe_bridge.py "${{ steps.check.outputs.version }}" "${{ steps.check.outputs.tag }}"
+
+      - name: Commit and push
+        if: steps.check.outputs.update == 'true'
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "formula unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/pipe-bridge.rb
+          git commit -m "chore: bump pipe-bridge to ${VERSION}"
+          git push
